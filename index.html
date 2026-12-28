@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOZO VIZO Z1 Pro｜完整專推視覺預覽（01–20）</title>
+  <style>
+    :root {
+      --bg: #120e0b;
+      --panel: #1d1612;
+      --gold: #e6be7a;
+      --text: #f5efe6;
+      --muted: #b7aa99;
+      --max-w: 960px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: rgba(18, 14, 11, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(230, 190, 122, 0.25);
+    }
+    .toolbar-title {
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button, select {
+      cursor: pointer;
+      border: 1px solid rgba(230, 190, 122, 0.45);
+      background: var(--panel);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    button.active {
+      background: var(--gold);
+      color: #1a120b;
+      font-weight: 700;
+    }
+    .lp-wrap {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      background: #0d0907;
+    }
+    .lp-wrap.seamless .slide {
+      margin: 0;
+      border-radius: 0;
+      border: 0;
+    }
+    .lp-wrap.cards {
+      background: transparent;
+      padding: 24px 16px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .slide {
+      position: relative;
+      background: var(--panel);
+      overflow: hidden;
+    }
+    .lp-wrap.cards .slide {
+      border-radius: 12px;
+      border: 1px solid rgba(230, 190, 122, 0.22);
+    }
+    .slide img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .slide-badge {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      background: rgba(0, 0, 0, 0.72);
+      color: var(--gold);
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      border: 1px solid rgba(230, 190, 122, 0.35);
+    }
+    .slide:hover .slide-badge,
+    .lp-wrap.cards .slide .slide-badge {
+      opacity: 1;
+    }
+    .missing {
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .footer-note {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+      border-top: 1px solid rgba(230, 190, 122, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-title">TOZO VIZO Z1 Pro｜完整專推順序預覽（01–20）</div>
+    <div class="toolbar-actions">
+      <select id="jumpSelect" aria-label="跳轉至指定頁">
+        <option value="">快速跳轉...</option>
+      </select>
+      <button id="btnSeamless" class="active" type="button">無縫長圖</button>
+      <button id="btnCards" type="button">分頁檢視</button>
+    </div>
+  </header>
+
+  <main id="lp" class="lp-wrap seamless"></main>
+
+  <footer class="footer-note">
+    <div>順序說明：01 &gt; 02 &gt; 03 &gt; 04(GIF) &gt; 05(GIF) &gt; 06 &gt; 07(GIF) &gt; 08 &gt; 09(GIF) &gt; 10 &gt; 11 &gt; 12 &gt; 13 &gt; 14 &gt; 15 &gt; 16 &gt; 17 &gt; 18 &gt; 19 &gt; 20。</div>
+    <div>提醒：請將此 HTML 檔與同資料夾的圖檔放在一起開啟；若實際檔名帶有後綴（如 _2），可於 slides 陣列調整對應檔名。</div>
+  </footer>
+
+  <script>
+    const slides = [
+      { file: "01.png", label: "01 主視覺｜一副眼鏡，裝得下 160 吋私人影院", src: "01.png" },
+      { file: "02.png", label: "02 客廳分流｜電視留給他，電影留給自己", src: "02.png" },
+      { file: "03.png", label: "03 八大核心規格", src: "03.png" },
+      { file: "04.gif", label: "04 160 吋等效巨幕（GIF）", src: "04.gif" },
+      { file: "05.gif", label: "05 0–600 度雙眼獨立近視調節（GIF）", src: "05.gif" },
+      { file: "06.png", label: "06 Micro-OLED 色彩與對比", src: "06.png" },
+      { file: "07.gif", label: "07 最高 1500 nits 亮度調節（GIF）", src: "07.gif" },
+      { file: "08.png", label: "08 120Hz 高更新率", src: "08.png" },
+      { file: "09.gif", label: "09 輕盈貼合／動態示意（GIF）", src: "09.gif" },
+      { file: "10.png", label: "10 2D/3D 模式、3DoF 與 SteamVR", src: "10.png" },
+      { file: "11.png", label: "11 輕盈貼合｜63g 與可調式氣墊鼻墊", src: "11.png" },
+      { file: "12.png", label: "12 旅途空檔｜機艙與差旅情境", src: "12.png" },
+      { file: "13.png", label: "13 一條線｜USB-C 影像傳輸與供電", src: "13.png" },
+      { file: "14.png", label: "14 裝置相容性｜USB-C / HDMI / Switch", src: "14.png" },
+      { file: "15.png", label: "15 Kickstarter 海外募資成果", src: "15.png" },
+      { file: "16.png", label: "16 三款影音眼鏡佩戴比較", src: "16.png" },
+      { file: "17.png", label: "17 購買前先確認這三件事", src: "17.png" },
+      { file: "18.png", label: "18 盒裝內容物清單", src: "18.png" },
+      { file: "19.png", label: "19 完整產品規格表", src: "19.png" },
+      { file: "20.png", label: "20 台灣公司貨一年保固", src: "20.png" }
+    ];
+
+    const lp = document.getElementById("lp");
+    const jumpSelect = document.getElementById("jumpSelect");
+
+    slides.forEach((item, idx) => {
+      const id = `slide-${String(idx + 1).padStart(2, "0")}`;
+      const opt = document.createElement("option");
+      opt.value = id;
+      opt.textContent = `${String(idx + 1).padStart(2, "0")}. ${item.label}`;
+      jumpSelect.appendChild(opt);
+
+      const section = document.createElement("section");
+      section.className = "slide";
+      section.id = id;
+
+      const badge = document.createElement("div");
+      badge.className = "slide-badge";
+      badge.textContent = `#${String(idx + 1).padStart(2, "0")} ${item.label} (${item.file})`;
+
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.label;
+      img.loading = idx < 3 ? "eager" : "lazy";
+      img.onerror = () => {
+        img.remove();
+        const err = document.createElement("div");
+        err.className = "missing";
+        err.textContent = `找不到圖片：${item.file}（請確認與 HTML 放在同一資料夾）`;
+        section.appendChild(err);
+      };
+
+      section.append(img, badge);
+      lp.appendChild(section);
+    });
+
+    jumpSelect.addEventListener("change", (e) => {
+      if (e.target.value) {
+        const target = document.getElementById(e.target.value);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    const btnSeamless = document.getElementById("btnSeamless");
+    const btnCards = document.getElementById("btnCards");
+    btnSeamless.onclick = () => {
+      lp.className = "lp-wrap seamless";
+      btnSeamless.classList.add("active");
+      btnCards.classList.remove("active");
+    };
+    btnCards.onclick = () => {
+      lp.className = "lp-wrap cards";
+      btnCards.classList.add("active");
+      btnSeamless.classList.remove("active");
+    };
+  </script>
+</body>
+</html>
